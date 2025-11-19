@@ -1,0 +1,280 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f2ef;
+  color: #1f2933;
+}
+
+#widget-root {
+  max-width: 1100px;
+  margin: 16px auto;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+
+.cs-header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.cs-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-header h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.cs-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 6px;
+  border-radius: 999px;
+  border: 1px solid #0a66c2;
+  color: #0a66c2;
+  background: #eff6ff;
+}
+
+.cs-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Layout */
+
+.cs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .cs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Job panel */
+
+.cs-job-panel,
+.cs-results-panel {
+  padding: 12px 0 0;
+}
+
+.cs-job-panel h2,
+.cs-results-panel h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.cs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.cs-field span {
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.cs-field input,
+.cs-field textarea {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 8px 10px;
+  font-size: 13px;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  font-family: inherit;
+}
+
+.cs-field input:focus,
+.cs-field textarea:focus {
+  outline: none;
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 1px #0a66c2;
+}
+
+.cs-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cs-status {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Buttons */
+
+.cs-btn {
+  border-radius: 999px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cs-btn-primary {
+  background: #0a66c2;
+  color: #fff;
+}
+
+.cs-btn-primary:hover {
+  background: #004182;
+}
+
+/* Results */
+
+.cs-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cs-meta-text {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.cs-candidates-list {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 900px) {
+  .cs-candidates-list {
+    max-height: 420px;
+    overflow-y: auto;
+  }
+}
+
+.cs-empty-state {
+  border-radius: 10px;
+  border: 1px dashed #d1d5db;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Candidate cards */
+
+.cs-candidate-card {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 12px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+.cs-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0a66c2, #60a5fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.cs-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cs-candidate-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cs-chip {
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 3px 6px;
+  border: 1px solid #d1d5db;
+  color: #4b5563;
+}
+
+.cs-title {
+  font-size: 13px;
+  color: #111827;
+}
+
+.cs-subline {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.cs-qualifications {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.cs-qualifications ul {
+  padding-left: 18px;
+  margin: 2px 0 0;
+}
+
+.cs-card-footer {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cs-link {
+  font-size: 12px;
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+.cs-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Candidate Sourcing Widget</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="widget-root">
+    <header class="cs-header">
+      <div class="cs-header-title">
+        <span class="cs-badge">Widget</span>
+        <h1>Candidate sourcing</h1>
+      </div>
+      <p class="cs-subtitle">
+        Create a job profile and preview matching candidates, LinkedIn-style.
+      </p>
+    </header>
+
+    <main class="cs-layout">
+      <section class="cs-job-panel">
+        <h2>Job details</h2>
+        <form id="job-form" class="cs-form">
+          <label class="cs-field">
+            <span>Title</span>
+            <input id="job-title" name="title" required placeholder="Senior Backend Engineer" />
+          </label>
+          <label class="cs-field">
+            <span>Location</span>
+            <input id="job-location" name="location" required placeholder="Sunnyvale, CA, US" />
+          </label>
+          <label class="cs-field">
+            <span>Company</span>
+            <input id="job-company" name="company" required placeholder="Acme" />
+          </label>
+          <label class="cs-field">
+            <span>Description</span>
+            <textarea id="job-description" name="description" rows="5" required
+              placeholder="Describe responsibilities, requirements, and stack..."></textarea>
+          </label>
+          <div class="cs-actions">
+            <button type="submit" class="cs-btn cs-btn-primary">Create &amp; source</button>
+            <span id="job-status" class="cs-status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="cs-results-panel">
+        <div class="cs-results-header">
+          <h2>Candidates</h2>
+          <span id="results-meta" class="cs-meta-text">No search yet</span>
+        </div>
+        <div id="candidates-list" class="cs-candidates-list cs-empty-state">
+          <p>Fill out the job details and click <strong>Create &amp; source</strong> to see suggested candidates here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./widget.js"></script>
+</body>
+</html>
